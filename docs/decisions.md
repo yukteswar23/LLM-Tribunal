@@ -1,0 +1,38 @@
+# Decision log
+
+Record material product and engineering choices chronologically. Do not rewrite old decisions; supersede them with a new entry.
+
+## D-001 — Preserve independent rulings
+
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: The system will expose three independent judge rulings and will not produce a majority, average, winner, or synthesized verdict.
+- Reason: Preserving disagreement is the central product and course requirement.
+
+## D-002 — Use OpenRouter through a server boundary
+
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: All OpenRouter calls will be made from server-side code. Provider access will be wrapped behind an application-owned interface so tests can use a fake implementation.
+- Reason: This protects credentials and makes orchestration tests deterministic.
+
+## D-003 — Start with one preloaded case
+
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: The first release will run the supplied Jon Snow case. A general charge-sheet editor is deferred.
+- Reason: A fixed first case allows the team to verify orchestration, isolation, output validation, and failure behavior within the course schedule.
+
+## D-004 — Application stack
+
+- Date: 2026-12-21
+- Status: Proposed
+- Decision: Use a TypeScript full-stack web framework suitable for one-repository deployment. OpenCode must propose the exact framework, deployment target, package versions, and commands before implementation.
+- Reason: The protocol and audit requirements should be fixed before selecting version-sensitive implementation details.
+
+## D-005 — Initial persistence
+
+- Date: 2026-12-21
+- Status: Proposed
+- Decision: Begin with per-run application state without a database unless the OpenCode plan demonstrates that persistence is necessary for the first release.
+- Reason: The course definition of done requires a working auditable application but does not explicitly require user accounts or saved run history.
