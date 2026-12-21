@@ -34,3 +34,13 @@ Append verification evidence after each meaningful implementation step.
 - Environment finding: The configured local Ollama models cannot run because the Ollama executable is not installed.
 - Repository impact: No files were changed by OpenCode.
 - Follow-up: Configure a responsive OpenCode provider or install Ollama before implementation begins.
+
+## 2026-12-21 — Local model setup and OpenCode planning run 4
+
+- Environment: 13.9 GB RAM, NVIDIA RTX 2050 with 4 GB VRAM, and limited free system-drive space.
+- Installed model: `ollama/qwen3.5:4b`, 3.3 GB. No additional local model was installed.
+- Smoke test: The model loaded across CPU and GPU and returned the requested response successfully.
+- OpenCode scope: Planning only; file changes were explicitly prohibited.
+- Outcome: OpenCode reached the local model, but rejected the request because the model's default 4,096-token context was smaller than the repository prompt and required context.
+- Repository impact: No files were changed by OpenCode.
+- Follow-up: Create a larger-context configuration of the installed model and retry after this audit entry is committed.
