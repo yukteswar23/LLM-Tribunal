@@ -25,3 +25,12 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: The process connected and started, but produced no plan after several minutes and was stopped manually.
 - Repository impact: No files were changed by OpenCode.
 - Follow-up: Resolve OpenCode provider responsiveness before the first implementation run. The committed specification remains the implementation baseline.
+
+## 2026-12-21 — OpenCode planning run 3
+
+- Scope: Planning only; file changes were explicitly prohibited.
+- Model: `opencode/big-pickle`.
+- Outcome: The hosted model started but produced no plan output and was stopped manually after the stall was confirmed.
+- Environment finding: The configured local Ollama models cannot run because the Ollama executable is not installed.
+- Repository impact: No files were changed by OpenCode.
+- Follow-up: Configure a responsive OpenCode provider or install Ollama before implementation begins.
