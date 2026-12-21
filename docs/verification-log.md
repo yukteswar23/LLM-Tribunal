@@ -75,3 +75,13 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: OpenCode triggered automatic compaction repeatedly because its default reserve was too large for the 16,384-token local window. The compaction summary preserved most core protocol rules but incorrectly described the evidence cutoff as Season 6 instead of Season 8, Episode 6. The summary was rejected and the run stopped.
 - Repository impact: No files were changed by OpenCode.
 - Follow-up: Disable automatic and background compaction for the bounded one-shot planning review, use a fresh session, and verify every proposed plan item against the source specification.
+
+## 2026-12-21 — OpenCode planning run 9
+
+- Scope: Fresh, one-shot planning-only review with compaction disabled; file changes were explicitly prohibited.
+- Model: `ollama/tribunal-planner:latest` in non-thinking mode with bounded output.
+- Successful checks: OpenCode read `SPECIFICATION.md`, `docs/design-specification.md`, `docs/decisions.md`, and `docs/test-plan.md`; it also inspected the repository and confirmed that no application source exists yet.
+- Environment issue: The agent first tried Unix-style shell syntax in PowerShell, received visible command errors, then recovered with `Get-ChildItem` and obtained the correct repository inventory.
+- Outcome: The model used its bounded output on document and environment inspection and exited without returning the requested implementation plan.
+- Repository impact: No files were changed by OpenCode.
+- Checkpoint assessment: This does not block the initial submission, whose explicit deliverables are the specification, context file, public repository, and first commits. A reviewed architecture plan remains required before implementation begins.
