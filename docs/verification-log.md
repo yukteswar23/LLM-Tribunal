@@ -60,3 +60,11 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: OpenCode and Ollama accepted the request and the model remained active across CPU and GPU, but reasoning mode produced no completed plan within the bounded review window. The run was stopped manually.
 - Repository impact: No files were changed by OpenCode.
 - Follow-up: Reduce the output allowance and request Qwen non-thinking mode for a concise planning response.
+
+## 2026-12-21 — OpenCode planning run 7
+
+- Scope: Planning only; file changes were explicitly prohibited.
+- Model: `ollama/tribunal-planner:latest` in non-thinking mode with bounded output.
+- Outcome: Successful local OpenCode operation. The agent read `CLAUDE.md`, `SPECIFICATION.md`, `README.md`, and discovered all four `docs/*.md` files. It correctly summarized the independent advocate and judge protocol, but returned a menu asking which task to perform instead of completing the requested implementation plan.
+- Repository impact: No files were changed by OpenCode.
+- Follow-up: Continue the same OpenCode session with the explicit selection to produce the implementation plan.
