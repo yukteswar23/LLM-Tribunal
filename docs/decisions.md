@@ -36,3 +36,10 @@ Record material product and engineering choices chronologically. Do not rewrite 
 - Status: Proposed
 - Decision: Begin with per-run application state without a database unless the OpenCode plan demonstrates that persistence is necessary for the first release.
 - Reason: The course definition of done requires a working auditable application but does not explicitly require user accounts or saved run history.
+
+## D-006 — Local model for OpenCode planning
+
+- Date: 2026-12-21
+- Status: Accepted
+- Decision: Use one local `qwen3.5:4b` model for the initial OpenCode specification and architecture review. Reuse its weights through a `tribunal-planner` Ollama alias with a 16,384-token context.
+- Reason: The laptop can run a 4B model across CPU and GPU, the default 4,096-token context is too small for the repository instructions, and the checkpoint does not justify installing multiple or larger local models.
