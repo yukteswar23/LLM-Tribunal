@@ -14,8 +14,8 @@
           "name": "Tribunal planner (Qwen 3.5 4B, 16K)",
           "limit": {
             "context": 16384,
-            "input": 12288,
-            "output": 4096
+            "input": 14848,
+            "output": 1536
           }
         }
       }

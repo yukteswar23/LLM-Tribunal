@@ -52,3 +52,11 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: OpenCode returned an internal server error because its static Ollama configuration had not registered the new alias, although the alias ran successfully through Ollama's API.
 - Repository impact: No files were changed by OpenCode.
 - Follow-up: Add a project-level `opencode.json` that registers the alias and declares matching input, output, and context limits.
+
+## 2026-12-21 — OpenCode planning run 6
+
+- Scope: Planning only; file changes were explicitly prohibited.
+- Model: Project-registered `ollama/tribunal-planner:latest` with a 16,384-token context.
+- Outcome: OpenCode and Ollama accepted the request and the model remained active across CPU and GPU, but reasoning mode produced no completed plan within the bounded review window. The run was stopped manually.
+- Repository impact: No files were changed by OpenCode.
+- Follow-up: Reduce the output allowance and request Qwen non-thinking mode for a concise planning response.
