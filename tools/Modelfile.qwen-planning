@@ -3,4 +3,4 @@ FROM qwen3.5:4b
 # OpenCode's system instructions plus the first-draft repository exceed the
 # Ollama default context. This local alias reuses the installed model weights.
 PARAMETER num_ctx 16384
-PARAMETER num_predict 2048
+PARAMETER num_predict 4096

@@ -44,3 +44,11 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: OpenCode reached the local model, but rejected the request because the model's default 4,096-token context was smaller than the repository prompt and required context.
 - Repository impact: No files were changed by OpenCode.
 - Follow-up: Create a larger-context configuration of the installed model and retry after this audit entry is committed.
+
+## 2026-12-21 — OpenCode planning run 5
+
+- Scope: Planning only; file changes were explicitly prohibited.
+- Model requested: `ollama/tribunal-planner:latest`, reusing the installed Qwen weights with a 16,384-token context.
+- Outcome: OpenCode returned an internal server error because its static Ollama configuration had not registered the new alias, although the alias ran successfully through Ollama's API.
+- Repository impact: No files were changed by OpenCode.
+- Follow-up: Add a project-level `opencode.json` that registers the alias and declares matching input, output, and context limits.
