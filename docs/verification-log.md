@@ -68,3 +68,10 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: Successful local OpenCode operation. The agent read `CLAUDE.md`, `SPECIFICATION.md`, `README.md`, and discovered all four `docs/*.md` files. It correctly summarized the independent advocate and judge protocol, but returned a menu asking which task to perform instead of completing the requested implementation plan.
 - Repository impact: No files were changed by OpenCode.
 - Follow-up: Continue the same OpenCode session with the explicit selection to produce the implementation plan.
+
+## 2026-12-21 — OpenCode planning run 8
+
+- Scope: Continued planning-only session; file changes were explicitly prohibited.
+- Outcome: OpenCode triggered automatic compaction repeatedly because its default reserve was too large for the 16,384-token local window. The compaction summary preserved most core protocol rules but incorrectly described the evidence cutoff as Season 6 instead of Season 8, Episode 6. The summary was rejected and the run stopped.
+- Repository impact: No files were changed by OpenCode.
+- Follow-up: Disable automatic and background compaction for the bounded one-shot planning review, use a fresh session, and verify every proposed plan item against the source specification.
