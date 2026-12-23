@@ -94,3 +94,11 @@ Append verification evidence after each meaningful implementation step.
 - Recovery: Corrected the generated layout type and schema declarations, added executable schema tests, and excluded TypeScript build metadata.
 - Verification: `npm test` passed 5 tests; `npm run lint`, `npx tsc --noEmit`, and `npm run build` all passed.
 - Follow-up: Commit this green recovery checkpoint before directing the next OpenCode run to complete the remaining Turn 1 modules and orchestration tests.
+
+## 2026-12-23 — OpenCode implementation run 2
+
+- Scope: Complete the remaining Turn 1 case data, profiles, provider abstraction, orchestration, and tests without live model calls or UI work.
+- Model requested: `openrouter/prime-intellect/intellect-4:free`.
+- Outcome: OpenRouter rejected the request because the free model was temporarily rate-limited upstream. The agent did not begin repository work.
+- Repository impact: No application files were changed.
+- Follow-up: Commit this audit entry, then retry the same bounded task with a different concrete free model.
