@@ -110,3 +110,13 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: OpenRouter reported that the Google free model was temporarily rate-limited upstream before agent work began.
 - Repository impact: No application files were changed.
 - Follow-up: Commit the provider failure and make one final attempt with a different available free model before reconsidering the provider choice.
+
+## 2026-12-23 — OpenCode implementation run 4 and completed Turn 1
+
+- Scope: The same bounded remaining Turn 1 implementation from runs 2 and 3.
+- Model requested: `openrouter/nvidia/nemotron-3.5-lightning:free`.
+- Outcome: The agent read the committed project context and source files, but OpenRouter stopped the run when the account reached its daily free-model request limit. It made no repository changes.
+- Decision: Do not enable unlimited credit or make paid inference calls for deterministic application code. Complete the remaining fixed data, provider abstraction, prompts, orchestration, and tests locally from the approved specification and supplied case pack.
+- Implemented: TRB-JS-001 charge sheet; four advocate and three judge profiles; provider interface and recording fake; isolated, versioned prompts; advocate/judge stage orchestration; blocking, validation, explicit failure states, and scoped retry behavior.
+- Verification: `npm test` passed 12 tests across 2 files; `npm run lint`, `npx tsc --noEmit`, and `npm run build` all passed.
+- Security check: No live provider or credential handling was added in Turn 1; `.env.local` remains ignored and untracked.
