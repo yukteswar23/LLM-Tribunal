@@ -120,3 +120,12 @@ Append verification evidence after each meaningful implementation step.
 - Implemented: TRB-JS-001 charge sheet; four advocate and three judge profiles; provider interface and recording fake; isolated, versioned prompts; advocate/judge stage orchestration; blocking, validation, explicit failure states, and scoped retry behavior.
 - Verification: `npm test` passed 12 tests across 2 files; `npm run lint`, `npx tsc --noEmit`, and `npm run build` all passed.
 - Security check: No live provider or credential handling was added in Turn 1; `.env.local` remains ignored and untracked.
+
+## 2026-12-23 — Turn 2 interface and server integration
+
+- Implemented: Responsive Tribunal interface, expandable agreed record, four advocate panels, three independent judge panels, accessible status text, stage gating, and per-role retries.
+- Server boundary: Added POST route handlers for advocates and judges plus a server-only OpenRouter provider with a 45-second timeout, bounded output, sanitized failures, and no credential logging.
+- Tests: Added provider and route tests for server-only authorization, HTTP failure handling, malformed requests, exact four-call behavior, and judge-stage blocking.
+- Verification: `npm test` passed 18 tests across 4 files; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. The production build contains the page and two dynamic route handlers.
+- Local smoke test: The development page returned HTTP 200 and contained the expected Tribunal title and central question.
+- Limitation: The browser preview host was unavailable, so screenshot-based visual inspection remains pending. Live inference is also pending because the OpenRouter free daily limit was exhausted during agent runs.

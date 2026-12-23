@@ -6,7 +6,7 @@ The initial course case is **TRB-JS-001: Was Jon Snow justified in killing Daene
 
 ## Project status
 
-This repository is at the first-draft checkpoint. It currently contains the product specification, agent context, interface specification, decision log, and verification plan. Application code and executable tests will be added through documented OpenCode runs.
+The tested application, independent-agent protocol, server routes, and responsive interface are implemented. Deployment verification remains before the final submission.
 
 ## Required workflow
 
@@ -29,7 +29,53 @@ This repository is at the first-draft checkpoint. It currently contains the prod
 
 ## Running the application
 
-The implementation stack and commands will be recorded here after the first OpenCode planning run. A completed repository must provide exact install, development, test, and production commands in this section.
+Requirements: Node.js 24 or a compatible current LTS release, npm, and an OpenRouter API key.
+
+```powershell
+git clone https://github.com/yukteswar23/LLM-Tribunal.git
+cd LLM-Tribunal
+npm install
+Copy-Item .env.example .env.local
+```
+
+Edit `.env.local` and replace the placeholder value. The key stays on the server and must never use a `NEXT_PUBLIC_` prefix.
+
+```text
+OPENROUTER_API_KEY=your-key
+OPENROUTER_MODEL=openrouter/free
+```
+
+Start development:
+
+```powershell
+npm run dev
+```
+
+Open `http://localhost:3000`. Free OpenRouter models can be temporarily rate-limited and have daily request limits; those conditions appear as explicit failed agent states and can be retried later. Unlimited credit is not required.
+
+Run the full local verification gate:
+
+```powershell
+npm test
+npm run lint
+npx tsc --noEmit
+npm run build
+```
+
+Start the production build locally:
+
+```powershell
+npm start
+```
+
+## Architecture
+
+- Next.js App Router and TypeScript
+- Server-only OpenRouter provider behind an `LlmProvider` interface
+- Zod validation for every model response
+- Four isolated advocate prompts followed by three isolated judge prompts
+- In-memory browser state for the first release; no accounts or database
+- Vitest coverage for schema rules, isolation, failures, retries, routes, and key handling
 
 ## Submission requirements
 

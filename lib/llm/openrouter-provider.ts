@@ -1,0 +1,87 @@
+import type { ProviderCallRequest, ProviderResult } from "../domain/types";
+import type { LlmProvider } from "./provider";
+
+const DEFAULT_ENDPOINT = "https://openrouter.ai/api/v1/chat/completions";
+const DEFAULT_TIMEOUT_MS = 45_000;
+
+export interface OpenRouterProviderOptions {
+  apiKey: string;
+  model?: string;
+  endpoint?: string;
+  timeoutMs?: number;
+  fetchImpl?: typeof fetch;
+}
+
+export class OpenRouterProvider implements LlmProvider {
+  readonly id = "openrouter";
+  readonly model: string;
+  private readonly apiKey: string;
+  private readonly endpoint: string;
+  private readonly timeoutMs: number;
+  private readonly fetchImpl: typeof fetch;
+
+  constructor({
+    apiKey,
+    model = "openrouter/free",
+    endpoint = DEFAULT_ENDPOINT,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+    fetchImpl = fetch,
+  }: OpenRouterProviderOptions) {
+    if (!apiKey.trim()) throw new Error("OPENROUTER_API_KEY is required");
+    this.apiKey = apiKey;
+    this.model = model;
+    this.endpoint = endpoint;
+    this.timeoutMs = timeoutMs;
+    this.fetchImpl = fetchImpl;
+  }
+
+  async generate(request: ProviderCallRequest): Promise<ProviderResult> {
+    try {
+      const response = await this.fetchImpl(this.endpoint, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${this.apiKey}`,
+          "Content-Type": "application/json",
+          "HTTP-Referer": "https://llm-tribunal.vercel.app",
+          "X-Title": "The LLM Tribunal",
+        },
+        body: JSON.stringify({
+          model: this.model,
+          messages: [{ role: "user", content: request.prompt }],
+          response_format: { type: "json_object" },
+          temperature: 0.2,
+          max_tokens: request.kind === "advocate" ? 900 : 750,
+        }),
+        signal: AbortSignal.timeout(this.timeoutMs),
+      });
+      if (!response.ok) return { ok: false, error: "provider_error" };
+      const payload: unknown = await response.json();
+      const content = readContent(payload);
+      return content
+        ? { ok: true, text: content }
+        : { ok: false, error: "provider_error" };
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "TimeoutError") {
+        return { ok: false, error: "timeout" };
+      }
+      return { ok: false, error: "provider_error" };
+    }
+  }
+}
+
+function readContent(payload: unknown): string | undefined {
+  if (!payload || typeof payload !== "object") return undefined;
+  const choices = (payload as { choices?: unknown }).choices;
+  if (!Array.isArray(choices)) return undefined;
+  const message = choices[0] as { message?: { content?: unknown } } | undefined;
+  return typeof message?.message?.content === "string"
+    ? message.message.content
+    : undefined;
+}
+
+export function createOpenRouterProviderFromEnv(): OpenRouterProvider {
+  return new OpenRouterProvider({
+    apiKey: process.env.OPENROUTER_API_KEY ?? "",
+    model: process.env.OPENROUTER_MODEL ?? "openrouter/free",
+  });
+}

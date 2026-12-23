@@ -4,7 +4,7 @@ import {
   chargeSheet,
   judgeProfiles,
 } from "../cases/trb-js-001";
-import { parseJudgeOutput } from "../domain/schemas";
+import { advocateOutputSchema, parseJudgeOutput } from "../domain/schemas";
 import {
   ADVOCATE_ROLES,
   JUDGE_ROLES,
@@ -68,9 +68,9 @@ function getAdvocateOutputs(
 ): LabelledAdvocateOutputs | undefined {
   const pairs = ADVOCATE_ROLES.map((role) => {
     const entry = advocates[role];
-    return entry.state === "succeeded" && entry.output
-      ? ([role, entry.output] as const)
-      : undefined;
+    if (entry?.state !== "succeeded") return undefined;
+    const parsed = advocateOutputSchema.safeParse(entry.output);
+    return parsed.success ? ([role, parsed.data] as const) : undefined;
   });
   if (pairs.some((pair) => pair === undefined)) return undefined;
   return Object.fromEntries(
