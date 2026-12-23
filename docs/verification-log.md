@@ -129,3 +129,12 @@ Append verification evidence after each meaningful implementation step.
 - Verification: `npm test` passed 18 tests across 4 files; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed. The production build contains the page and two dynamic route handlers.
 - Local smoke test: The development page returned HTTP 200 and contained the expected Tribunal title and central question.
 - Limitation: The browser preview host was unavailable, so screenshot-based visual inspection remains pending. Live inference is also pending because the OpenRouter free daily limit was exhausted during agent runs.
+
+## 2026-12-23 — Production deployment
+
+- Vercel project: `ymantha23-6000/llm-tribunal` using the Next.js preset and Node.js 24.x.
+- Production URL: `https://llm-tribunal.vercel.app`.
+- Environment: `OPENROUTER_API_KEY` is stored as a sensitive Vercel Secret; `OPENROUTER_MODEL=openrouter/free` is stored as Config. Neither value is delivered to the browser or committed.
+- Deployment result: Vercel build completed successfully and the public production alias returned HTTP 200 with the expected Tribunal title and question.
+- API verification: A malformed role request returned HTTP 400.
+- Live inference smoke: One four-advocate production request ran after the daily free quota had been exhausted. All four entries returned explicit `failed` / `provider_error` states; none was marked successful and no output was fabricated. A successful seven-call hearing remains to be checked after the free quota resets.

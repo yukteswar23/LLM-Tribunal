@@ -4,6 +4,12 @@ The Tribunal is a web application that presents one charge to four independent a
 
 The initial course case is **TRB-JS-001: Was Jon Snow justified in killing Daenerys Targaryen?**
 
+## Deployed application
+
+Production: https://llm-tribunal.vercel.app
+
+The public application uses `openrouter/free`. Free-provider capacity and daily limits can cause individual agents to fail; the interface reports those failures explicitly and allows scoped retries rather than inventing results.
+
 ## Project status
 
 The tested application, independent-agent protocol, server routes, and responsive interface are implemented. Deployment verification remains before the final submission.
