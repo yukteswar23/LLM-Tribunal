@@ -43,3 +43,24 @@ Record material product and engineering choices chronologically. Do not rewrite 
 - Status: Accepted
 - Decision: Use one local `qwen3.5:4b` model for the initial OpenCode specification and architecture review. Reuse its weights through a `tribunal-planner` Ollama alias with a 16,384-token context.
 - Reason: The laptop can run a 4B model across CPU and GPU, the default 4,096-token context is too small for the repository instructions, and the checkpoint does not justify installing multiple or larger local models.
+
+## D-007 — Web stack and deployment
+
+- Date: 2026-12-23
+- Status: Proposed for customer approval; approved as the working implementation direction
+- Decision: Build with Next.js App Router and TypeScript, deploy to Vercel, and keep provider calls in server route handlers.
+- Reason: One repository can hold the interface, server boundary, tests, and deployment configuration while ensuring the OpenRouter key never reaches browser code.
+
+## D-008 — First-release case scope
+
+- Date: 2026-12-23
+- Status: Proposed for customer approval; approved as the working implementation direction
+- Decision: Preload TRB-JS-001 and require the user to review and submit that agreed charge sheet. Do not accept arbitrary cases in the first release.
+- Reason: The supplied four advocate profiles are specific to the Jon Snow case. General case submission would require a different advocate-definition workflow and substantially broader validation.
+
+## D-009 — Inference and testing strategy
+
+- Date: 2026-12-23
+- Status: Accepted
+- Decision: Begin with `openrouter/free`, use a strict server-side key boundary, and use a deterministic fake provider for all automated tests. Move to paid inference only if free-model reliability is inadequate.
+- Reason: One complete Tribunal needs seven model calls. Free access is sufficient for a limited demonstration, while deterministic tests preserve quota and make protocol verification repeatable.
