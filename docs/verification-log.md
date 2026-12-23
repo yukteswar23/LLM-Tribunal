@@ -85,3 +85,12 @@ Append verification evidence after each meaningful implementation step.
 - Outcome: The model used its bounded output on document and environment inspection and exited without returning the requested implementation plan.
 - Repository impact: No files were changed by OpenCode.
 - Checkpoint assessment: This does not block the initial submission, whose explicit deliverables are the specification, context file, public repository, and first commits. A reviewed architecture plan remains required before implementation begins.
+
+## 2026-12-23 — OpenCode implementation run 1 and recovery checkpoint
+
+- Scope: Turn 1 only—application scaffold, validated domain model, fixed case data, seven role profiles, provider abstraction, orchestration, and tests. Live OpenRouter calls and commits were prohibited.
+- Model: `openrouter/openrouter/free` selected through OpenCode.
+- Outcome: OpenCode scaffolded Next.js and wrote the domain types and Zod schemas, then its free-model request stopped producing output or file changes and was terminated after the stall was confirmed. The case data, profiles, provider, and orchestration were not produced in this run.
+- Recovery: Corrected the generated layout type and schema declarations, added executable schema tests, and excluded TypeScript build metadata.
+- Verification: `npm test` passed 5 tests; `npm run lint`, `npx tsc --noEmit`, and `npm run build` all passed.
+- Follow-up: Commit this green recovery checkpoint before directing the next OpenCode run to complete the remaining Turn 1 modules and orchestration tests.
