@@ -22,7 +22,23 @@ describe("NvidiaProvider", () => {
         expect(JSON.parse(String(init?.body))).toMatchObject({
           model: "nvidia/test-model",
           messages: [{ role: "user", content: request.prompt }],
-          response_format: { type: "json_object" },
+          response_format: {
+            type: "json_schema",
+            json_schema: {
+              name: "advocate_output",
+              strict: true,
+              schema: {
+                properties: {
+                  argument: {
+                    type: "array",
+                    minItems: 3,
+                    maxItems: 3,
+                  },
+                },
+                additionalProperties: false,
+              },
+            },
+          },
           max_tokens: 900,
           stream: false,
           chat_template_kwargs: { enable_thinking: false },

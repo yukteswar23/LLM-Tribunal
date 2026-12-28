@@ -146,3 +146,5 @@ Append verification evidence after each meaningful implementation step.
 - Tests: Added coverage for NVIDIA request shape, authorization-key isolation, response parsing, provider and timeout failures, provider selection, and NVIDIA-backed route orchestration.
 - Verification: `npm test` passed 24 tests across 6 files; `npm run lint`, `npx tsc --noEmit`, and `npm run build` all passed. The production build contains the static page and both dynamic Tribunal route handlers.
 - Security: The real NVIDIA key remains only in ignored local environment configuration. No live keys are present in tracked source or example files.
+- First production smoke: All four advocate calls reached NVIDIA and returned JSON, but each response contained more than the required three `argument` entries. Runtime validation correctly marked every result `invalid_output` and blocked the judge stage.
+- Correction: Replaced unconstrained JSON mode with NVIDIA's supported strict `json_schema` response format, including an exact three-item advocate argument array and the allowed judge verdict enum. The 24-test, lint, type-check, and production-build gate passed again before redeployment.

@@ -48,7 +48,7 @@ export class NvidiaProvider implements LlmProvider {
         body: JSON.stringify({
           model: this.model,
           messages: [{ role: "user", content: request.prompt }],
-          response_format: { type: "json_object" },
+          response_format: responseFormatFor(request.kind),
           temperature: 0.2,
           max_tokens: request.kind === "advocate" ? 900 : 750,
           stream: false,
@@ -69,6 +69,70 @@ export class NvidiaProvider implements LlmProvider {
       return { ok: false, error: "provider_error" };
     }
   }
+}
+
+const stringField = { type: "string", minLength: 1 } as const;
+
+function responseFormatFor(kind: ProviderCallRequest["kind"]) {
+  const schema =
+    kind === "advocate"
+      ? {
+          type: "object",
+          properties: {
+            position: stringField,
+            argument: {
+              type: "array",
+              items: stringField,
+              minItems: 3,
+              maxItems: 3,
+            },
+            strongest_point_against: stringField,
+            doubt: stringField,
+            closing: stringField,
+          },
+          required: [
+            "position",
+            "argument",
+            "strongest_point_against",
+            "doubt",
+            "closing",
+          ],
+          additionalProperties: false,
+        }
+      : {
+          type: "object",
+          properties: {
+            verdict: {
+              type: "string",
+              enum: ["JUSTIFIED", "NOT JUSTIFIED"],
+            },
+            main_principle: stringField,
+            reasons: {
+              type: "array",
+              items: stringField,
+              minItems: 2,
+            },
+            strongest_objection: stringField,
+            doubt: stringField,
+          },
+          required: [
+            "verdict",
+            "main_principle",
+            "reasons",
+            "strongest_objection",
+            "doubt",
+          ],
+          additionalProperties: false,
+        };
+
+  return {
+    type: "json_schema",
+    json_schema: {
+      name: `${kind}_output`,
+      strict: true,
+      schema,
+    },
+  };
 }
 
 function readContent(payload: unknown): string | undefined {
