@@ -12,6 +12,7 @@ import {
 } from "@/lib/domain/types";
 import { AdvocatePanel } from "./AdvocatePanel";
 import { ChargeSheet } from "./ChargeSheet";
+import { CourtroomStage } from "./CourtroomStage";
 import { JudgePanel } from "./JudgePanel";
 
 export function TribunalRun() {
@@ -126,6 +127,13 @@ export function TribunalRun() {
             {error}
           </div>
         )}
+
+        <CourtroomStage
+          advocates={advocates}
+          judges={judges}
+          loadingAdvocates={loadingAdvocates}
+          loadingJudges={loadingJudges}
+        />
 
         <section className="stage-heading">
           <div>

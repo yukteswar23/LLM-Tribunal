@@ -12,7 +12,7 @@ The public application uses NVIDIA NIM with `nvidia/nemotron-3.5-super-vl-120b-a
 
 ## Project status
 
-The tested application, independent-agent protocol, server routes, and responsive interface are implemented and deployed. A complete seven-agent production hearing has passed schema and metadata verification.
+The tested application, independent-agent protocol, server routes, and responsive courtroom interface are implemented and deployed. A complete seven-agent production hearing has passed schema and metadata verification.
 
 ## Required workflow
 

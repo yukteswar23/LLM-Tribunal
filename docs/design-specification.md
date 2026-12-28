@@ -42,6 +42,14 @@ The interface must teach the protocol through its structure. At every moment, th
 4. Expandable charge sheet
 5. Explanation of four advocates and three independent judges
 
+### Courtroom visualization
+
+- A lightweight chamber diagram places the three judges on a shared bench and the defence and prosecution at separate counsel tables.
+- Each participant has a labelled icon and visible text state; the visualization never relies on animation or color alone.
+- During a provider call, only the roles actually running receive a subtle speaking motion and the live record says that their argument or deliberation is in progress.
+- After validation, the live record shows a concise position or verdict and one supporting point. It never displays speculative token-by-token text; the complete validated output remains in the panels below.
+- Cormorant Garamond supplies the judicial display typography, while Source Sans 3 keeps controls, status text, and longer arguments readable.
+
 ### During a run
 
 1. Current stage and plain-language status
@@ -90,3 +98,5 @@ The interface must teach the protocol through its structure. At every moment, th
 - On narrow screens, they stack in the fixed order A, B, C with equal visual treatment.
 - Advocate panels may use a two-column layout on wide screens and a single column on narrow screens.
 - Long arguments wrap naturally and remain readable without horizontal scrolling.
+- The courtroom diagram reflows into a two-column counsel layout on narrow screens and preserves all three judges on the bench without horizontal scrolling.
+- Motion is disabled when the user has enabled reduced-motion preferences.

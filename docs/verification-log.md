@@ -149,3 +149,11 @@ Append verification evidence after each meaningful implementation step.
 - First production smoke: All four advocate calls reached NVIDIA and returned JSON, but each response contained more than the required three `argument` entries. Runtime validation correctly marked every result `invalid_output` and blocked the judge stage.
 - Correction: Replaced unconstrained JSON mode with NVIDIA's supported strict `json_schema` response format, including an exact three-item advocate argument array and the allowed judge verdict enum. The 24-test, lint, type-check, and production-build gate passed again before redeployment.
 - Final production smoke: Deployed commit `0162207` with NVIDIA credentials stored as Vercel server-side environment variables. A complete hearing succeeded: all four advocates returned schema-valid outputs with exactly three arguments, and all three judges returned schema-valid independent verdicts. All seven result records identify provider `nvidia` and model `nvidia/nemotron-3.5-super-vl-120b-a12b`; no combined verdict was generated.
+
+## 2026-12-28 — Courtroom interface enhancement
+
+- Implemented: Added a responsive courtroom diagram with three labelled judge icons, separate defence and prosecution tables, state-driven speaking animation, completion marks, and a concise accessible live court record derived only from validated outputs.
+- Typography: Replaced generic system/Georgia usage with bundled Source Sans 3 for interface text and Cormorant Garamond for judicial display text.
+- Accessibility: Preserved textual run states, `aria-live` updates, keyboard-visible controls, complete output panels, and reduced-motion support. Animation is decorative and never substitutes for status text.
+- Automated verification: `npm test` passed 26 tests across 7 files; lint, TypeScript, and the Next.js production build passed.
+- Visual verification: Inspected the initial, four-advocate running, and four-advocate completed states in Chrome. Verified the responsive courtroom at a 375-pixel viewport with the bench, record, and counsel areas fitting without horizontal scrolling.
