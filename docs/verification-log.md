@@ -138,3 +138,11 @@ Append verification evidence after each meaningful implementation step.
 - Deployment result: Vercel build completed successfully and the public production alias returned HTTP 200 with the expected Tribunal title and question.
 - API verification: A malformed role request returned HTTP 400.
 - Live inference smoke: One four-advocate production request ran after the daily free quota had been exhausted. All four entries returned explicit `failed` / `provider_error` states; none was marked successful and no output was fabricated. A successful seven-call hearing remains to be checked after the free quota resets.
+
+## 2026-12-28 — NVIDIA provider integration
+
+- Provider discovery: The authenticated NVIDIA model catalogue listed both Nemotron 3.5 Bolt and Super. Bolt did not complete within a 180-second smoke-test window; `nvidia/nemotron-3.5-super-vl-120b-a12b` returned the requested response in approximately 1.2 seconds.
+- Implemented: Added a server-only NVIDIA NIM adapter, explicit environment-based provider selection, and retained OpenRouter as an alternative adapter. Automatic mid-run provider fallback is intentionally disabled so run metadata remains consistent and auditable.
+- Tests: Added coverage for NVIDIA request shape, authorization-key isolation, response parsing, provider and timeout failures, provider selection, and NVIDIA-backed route orchestration.
+- Verification: `npm test` passed 24 tests across 6 files; `npm run lint`, `npx tsc --noEmit`, and `npm run build` all passed. The production build contains the static page and both dynamic Tribunal route handlers.
+- Security: The real NVIDIA key remains only in ignored local environment configuration. No live keys are present in tracked source or example files.

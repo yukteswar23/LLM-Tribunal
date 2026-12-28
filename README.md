@@ -8,7 +8,7 @@ The initial course case is **TRB-JS-001: Was Jon Snow justified in killing Daene
 
 Production: https://llm-tribunal.vercel.app
 
-The public application uses `openrouter/free`. Free-provider capacity and daily limits can cause individual agents to fail; the interface reports those failures explicitly and allows scoped retries rather than inventing results.
+The public application uses NVIDIA NIM with `nvidia/nemotron-3.5-super-vl-120b-a12b`. Provider capacity and trial limits can cause individual agents to fail; the interface reports those failures explicitly and allows scoped retries rather than inventing results. OpenRouter remains an explicit configuration alternative.
 
 ## Project status
 
@@ -35,7 +35,7 @@ The tested application, independent-agent protocol, server routes, and responsiv
 
 ## Running the application
 
-Requirements: Node.js 24 or a compatible current LTS release, npm, and an OpenRouter API key.
+Requirements: Node.js 24 or a compatible current LTS release, npm, and an NVIDIA API key.
 
 ```powershell
 git clone https://github.com/yukteswar23/LLM-Tribunal.git
@@ -47,8 +47,10 @@ Copy-Item .env.example .env.local
 Edit `.env.local` and replace the placeholder value. The key stays on the server and must never use a `NEXT_PUBLIC_` prefix.
 
 ```text
-OPENROUTER_API_KEY=your-key
-OPENROUTER_MODEL=openrouter/free
+LLM_PROVIDER=nvidia
+NVIDIA_API_KEY=your-key
+NVIDIA_MODEL=nvidia/nemotron-3.5-super-vl-120b-a12b
+NVIDIA_BASE_URL=https://integrate.api.nvidia.com/v1
 ```
 
 Start development:
@@ -57,7 +59,7 @@ Start development:
 npm run dev
 ```
 
-Open `http://localhost:3000`. Free OpenRouter models can be temporarily rate-limited and have daily request limits; those conditions appear as explicit failed agent states and can be retried later. Unlimited credit is not required.
+Open `http://localhost:3000`. Provider trial capacity and request limits appear as explicit failed agent states and can be retried later. Paid or unlimited credit is not required for the configured trial workflow.
 
 Run the full local verification gate:
 
@@ -77,7 +79,7 @@ npm start
 ## Architecture
 
 - Next.js App Router and TypeScript
-- Server-only OpenRouter provider behind an `LlmProvider` interface
+- Server-only NVIDIA and OpenRouter adapters behind an `LlmProvider` interface
 - Zod validation for every model response
 - Four isolated advocate prompts followed by three isolated judge prompts
 - In-memory browser state for the first release; no accounts or database

@@ -32,7 +32,7 @@
 
 ## Security tests
 
-- Client bundles do not contain the OpenRouter API key.
+- Client bundles do not contain any LLM-provider API key.
 - Logs and user-visible errors do not contain authorization headers or secrets.
 - Missing server configuration produces a safe and actionable error.
 - `.env` is ignored and `.env.example` contains placeholders only.

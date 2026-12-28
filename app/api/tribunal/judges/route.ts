@@ -7,7 +7,7 @@ import {
   type JudgeRole,
   type JudgeRunResult,
 } from "@/lib/domain/types";
-import { createOpenRouterProviderFromEnv } from "@/lib/llm/openrouter-provider";
+import { createLlmProviderFromEnv } from "@/lib/llm/provider-factory";
 import { runJudges } from "@/lib/orchestration/run-judges";
 
 export async function POST(request: Request) {
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
       );
     }
     const stage = await runJudges({
-      provider: createOpenRouterProviderFromEnv(),
+      provider: createLlmProviderFromEnv(),
       advocates: parsed.advocates,
       existing: parsed.existing,
       roles: parsed.roles,

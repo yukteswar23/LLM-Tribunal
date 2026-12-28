@@ -4,7 +4,7 @@ Status: First draft
 
 Initial case: `TRB-JS-001`
 
-Primary LLM gateway: OpenRouter
+Primary LLM gateway: NVIDIA NIM, with OpenRouter retained as a configured alternative
 
 ## 1. Intent
 
@@ -111,7 +111,7 @@ Every run has an explicit state: `not_started`, `queued`, `running`, `succeeded`
 
 ## 7. Security and privacy
 
-- OpenRouter credentials exist only in server-side environment configuration.
+- LLM-provider credentials exist only in server-side environment configuration.
 - Browser-delivered assets must not contain provider credentials.
 - Logs must not contain secrets or complete authorization headers.
 - The repository must include a safe `.env.example`, never a real `.env` file.

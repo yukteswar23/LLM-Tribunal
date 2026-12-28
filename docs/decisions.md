@@ -64,3 +64,10 @@ Record material product and engineering choices chronologically. Do not rewrite 
 - Status: Accepted
 - Decision: Begin with `openrouter/free`, use a strict server-side key boundary, and use a deterministic fake provider for all automated tests. Move to paid inference only if free-model reliability is inadequate.
 - Reason: One complete Tribunal needs seven model calls. Free access is sufficient for a limited demonstration, while deterministic tests preserve quota and make protocol verification repeatable.
+
+## D-010 — Use NVIDIA NIM as the primary inference provider
+
+- Date: 2026-12-28
+- Status: Accepted; supersedes the provider-choice portion of D-002 and D-009
+- Decision: Use NVIDIA NIM with `nvidia/nemotron-3.5-super-vl-120b-a12b` as the primary deployed provider. Keep OpenRouter available through the same server-side `LlmProvider` interface as an explicit configuration alternative. Do not switch providers automatically during a Tribunal run.
+- Reason: The configured OpenRouter free quota was exhausted, while an authenticated NVIDIA smoke test returned successfully. Explicit provider selection keeps each run's provider and model metadata consistent and auditable. Deterministic automated tests continue to use fakes and do not consume inference quota.

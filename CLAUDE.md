@@ -29,7 +29,7 @@ If the sources conflict, stop and report the conflict. Do not silently choose on
 - Never merge, average, rank, vote on, or summarize the three verdicts into a single answer.
 - Show a failed or malformed run as a failure, never as a verdict.
 - Preserve the required advocate and judge output fields.
-- Do not expose the OpenRouter API key to browser code, logs, repository files, or error messages.
+- Do not expose LLM-provider credentials to browser code, logs, repository files, or error messages.
 - Do not commit secrets or local environment files.
 
 ## Evidence rules for TRB-JS-001

@@ -18,9 +18,19 @@ const advocateOutput = {
 };
 
 afterEach(() => {
+  delete process.env.LLM_PROVIDER;
+  delete process.env.NVIDIA_API_KEY;
+  delete process.env.NVIDIA_MODEL;
+  delete process.env.NVIDIA_BASE_URL;
   delete process.env.OPENROUTER_API_KEY;
   vi.unstubAllGlobals();
 });
+
+function configureNvidiaProvider() {
+  process.env.LLM_PROVIDER = "nvidia";
+  process.env.NVIDIA_API_KEY = "server-only-test-key";
+  process.env.NVIDIA_MODEL = "nvidia/test-model";
+}
 
 describe("Tribunal routes", () => {
   it("rejects malformed role requests without contacting a provider", async () => {
@@ -37,7 +47,7 @@ describe("Tribunal routes", () => {
   });
 
   it("runs exactly four advocates through the server provider boundary", async () => {
-    process.env.OPENROUTER_API_KEY = "server-only-test-key";
+    configureNvidiaProvider();
     const fetchMock = vi.fn(async () =>
       Response.json({
         choices: [{ message: { content: JSON.stringify(advocateOutput) } }],
@@ -59,7 +69,7 @@ describe("Tribunal routes", () => {
   });
 
   it("blocks judges without four valid advocate outputs and makes no model call", async () => {
-    process.env.OPENROUTER_API_KEY = "server-only-test-key";
+    configureNvidiaProvider();
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const advocates = Object.fromEntries(
@@ -86,7 +96,7 @@ describe("Tribunal routes", () => {
   });
 
   it("does not trust a client-supplied succeeded state with invalid output", async () => {
-    process.env.OPENROUTER_API_KEY = "server-only-test-key";
+    configureNvidiaProvider();
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     const advocates = Object.fromEntries(

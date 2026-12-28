@@ -6,7 +6,7 @@ import {
   type AdvocateRole,
   type AdvocateRunResult,
 } from "@/lib/domain/types";
-import { createOpenRouterProviderFromEnv } from "@/lib/llm/openrouter-provider";
+import { createLlmProviderFromEnv } from "@/lib/llm/provider-factory";
 import { runAdvocates } from "@/lib/orchestration/run-advocates";
 
 export async function POST(request: Request) {
@@ -20,7 +20,7 @@ export async function POST(request: Request) {
       );
     }
     const results = await runAdvocates({
-      provider: createOpenRouterProviderFromEnv(),
+      provider: createLlmProviderFromEnv(),
       existing: parsed.existing,
       roles: parsed.roles,
     });
