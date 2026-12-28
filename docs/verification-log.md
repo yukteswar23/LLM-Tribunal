@@ -157,3 +157,4 @@ Append verification evidence after each meaningful implementation step.
 - Accessibility: Preserved textual run states, `aria-live` updates, keyboard-visible controls, complete output panels, and reduced-motion support. Animation is decorative and never substitutes for status text.
 - Automated verification: `npm test` passed 26 tests across 7 files; lint, TypeScript, and the Next.js production build passed.
 - Visual verification: Inspected the initial, four-advocate running, and four-advocate completed states in Chrome. Verified the responsive courtroom at a 375-pixel viewport with the bench, record, and counsel areas fitting without horizontal scrolling.
+- Production: Deployed commit `b3a4ca3` to `https://llm-tribunal.vercel.app`; the public response contains the new live court record, chamber heading, and original case question.
