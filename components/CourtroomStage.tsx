@@ -26,7 +26,6 @@ export function CourtroomStage({
   const judgesRecord = record.filter((item) => item.kind === "judge");
   const advocatesRecord = record.filter((item) => item.kind === "advocate");
   const active = record.filter((item) => item.state === "running");
-  const completed = record.filter((item) => item.state === "succeeded");
   const completedJudges = judgesRecord.filter(
     (item) => item.state === "succeeded",
   );
@@ -37,79 +36,48 @@ export function CourtroomStage({
     active[0] ?? completedJudges.at(-1) ?? completedAdvocates.at(-1);
 
   return (
-    <section className="courtroom" aria-labelledby="courtroom-title">
-      <div className="terminal-chrome">
-        <div className="terminal-dots" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span className="terminal-title" id="courtroom-title">
-          chamber.log — TRB-JS-001
-        </span>
-        <span className="terminal-state">
-          <i
-            className={`state-dot ${active.length > 0 ? "is-live" : completed.length > 0 ? "is-done" : ""}`}
-            aria-hidden="true"
-          />
-          {active.length > 0
-            ? `${active.length} active`
-            : completed.length > 0
-              ? `${completed.length}/7 logged`
-              : "standby"}
-        </span>
-      </div>
-
-      <div className="courtroom-scene">
-        <div className="bench" aria-label="Three independent judges">
-          <span className="bench-label">the_bench · 03 judges</span>
-          <div className="bench-agents">
+    <section className="chamber-stage" aria-label="Live chamber">
+      <div className="chamber-row">
+        <div className="chamber-group" aria-label="Three independent judges">
+          <span className="group-label">bench · 03</span>
+          <div className="medallion-row">
             {judgesRecord.map((item) => (
               <CourtAgent key={item.role} item={item} />
             ))}
           </div>
         </div>
 
-        <div className="court-floor">
-          <div className="counsel counsel-defence">
-            <span className="counsel-label">defence</span>
-            {advocatesRecord
-              .filter((item) => item.side === "defence")
-              .map((item) => (
-                <CourtAgent key={item.role} item={item} />
-              ))}
-          </div>
+        <div className="chamber-divider" aria-hidden="true" />
 
-          <div className="counsel counsel-prosecution">
-            <span className="counsel-label">prosecution</span>
-            {advocatesRecord
-              .filter((item) => item.side === "prosecution")
-              .map((item) => (
-                <CourtAgent key={item.role} item={item} />
-              ))}
+        <div className="chamber-group" aria-label="Four independent advocates">
+          <span className="group-label">counsel · 04</span>
+          <div className="medallion-row">
+            {advocatesRecord.map((item) => (
+              <CourtAgent key={item.role} item={item} />
+            ))}
           </div>
         </div>
+      </div>
 
-        <div className="court-record" aria-live="polite" aria-atomic="true">
-          <span className="record-seal" aria-hidden="true">
-            $
-          </span>
-          {featured ? (
-            <div className="record-body">
-              <span className="record-speaker">
-                {featured.name} · {featured.state.replace("_", " ")}
-              </span>
-              <strong>{featured.headline}</strong>
-              {featured.detail && <p>{featured.detail}</p>}
-            </div>
-          ) : (
-            <div className="record-body">
-              <span className="record-speaker">court.idle</span>
-              <strong>Seven independent voices ready to convene.</strong>
-              <p>Live highlights stream here. Full rulings stay below.</p>
-            </div>
-          )}
-        </div>
+      <div className="live-ticker" aria-live="polite" aria-atomic="true">
+        <span className="ticker-prompt" aria-hidden="true">
+          &gt;
+        </span>
+        {featured ? (
+          <div className="ticker-copy">
+            <span className="ticker-speaker">
+              {featured.name} · {featured.state.replace("_", " ")}
+            </span>
+            <strong>{featured.headline}</strong>
+          </div>
+        ) : (
+          <div className="ticker-copy">
+            <span className="ticker-speaker">standby</span>
+            <strong>
+              Convene the Tribunal to hear 4 advocates and 3 judges.
+            </strong>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -122,17 +90,10 @@ function CourtAgent({ item }: { item: CourtRecordItem }) {
       title={`${item.name}: ${item.state.replace("_", " ")}`}
     >
       <div className="avatar" aria-hidden="true">
-        <svg viewBox="0 0 64 64" role="img">
-          <circle cx="32" cy="21" r="11" />
-          <path d="M13 57c1-15 8-22 19-22s18 7 19 22" />
-          {item.kind === "judge" && <path d="M18 17h28M22 11h20" />}
-        </svg>
         <span>{item.monogram}</span>
       </div>
       <span className="agent-mini-name">
-        {item.kind === "judge"
-          ? `Judge ${item.monogram}`
-          : shortName(item.name)}
+        {item.kind === "judge" ? `J.${item.monogram}` : shortName(item.name)}
       </span>
       <span className="sr-only">{item.state.replace("_", " ")}</span>
     </div>
@@ -140,5 +101,5 @@ function CourtAgent({ item }: { item: CourtRecordItem }) {
 }
 
 function shortName(name: string): string {
-  return name.replace("Judge ", "Judge ").split(" ").at(-1) ?? name;
+  return name.split(" ").at(-1) ?? name;
 }

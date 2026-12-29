@@ -1,8 +1,12 @@
 import { chargeSheet } from "@/lib/cases/trb-js-001";
 
-export function ChargeSheet() {
+export function ChargeSheet({
+  defaultOpen = false,
+}: {
+  defaultOpen?: boolean;
+}) {
   return (
-    <details className="charge-sheet">
+    <details className="charge-sheet" open={defaultOpen}>
       <summary>Review the agreed charge sheet</summary>
       <div className="charge-grid">
         <section>
