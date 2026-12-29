@@ -38,23 +38,31 @@ export function CourtroomStage({
 
   return (
     <section className="courtroom" aria-labelledby="courtroom-title">
-      <div className="courtroom-header">
-        <div>
-          <span className="eyebrow">Live court record</span>
-          <h2 id="courtroom-title">The chamber</h2>
+      <div className="terminal-chrome">
+        <div className="terminal-dots" aria-hidden="true">
+          <span />
+          <span />
+          <span />
         </div>
-        <p>
+        <span className="terminal-title" id="courtroom-title">
+          chamber.log — TRB-JS-001
+        </span>
+        <span className="terminal-state">
+          <i
+            className={`state-dot ${active.length > 0 ? "is-live" : completed.length > 0 ? "is-done" : ""}`}
+            aria-hidden="true"
+          />
           {active.length > 0
-            ? `${active.length} independent ${active.length === 1 ? "voice is" : "voices are"} working.`
+            ? `${active.length} active`
             : completed.length > 0
-              ? `${completed.length} of seven statements are on the record.`
-              : "Convene the Tribunal to place each independent voice on the record."}
-        </p>
+              ? `${completed.length}/7 logged`
+              : "standby"}
+        </span>
       </div>
 
       <div className="courtroom-scene">
         <div className="bench" aria-label="Three independent judges">
-          <span className="bench-label">The bench</span>
+          <span className="bench-label">the_bench · 03 judges</span>
           <div className="bench-agents">
             {judgesRecord.map((item) => (
               <CourtAgent key={item.role} item={item} />
@@ -64,7 +72,7 @@ export function CourtroomStage({
 
         <div className="court-floor">
           <div className="counsel counsel-defence">
-            <span className="counsel-label">Defence</span>
+            <span className="counsel-label">defence</span>
             {advocatesRecord
               .filter((item) => item.side === "defence")
               .map((item) => (
@@ -72,33 +80,35 @@ export function CourtroomStage({
               ))}
           </div>
 
-          <div className="court-record" aria-live="polite" aria-atomic="true">
-            <span className="record-seal" aria-hidden="true">
-              §
-            </span>
-            {featured ? (
-              <>
-                <span className="record-speaker">{featured.name}</span>
-                <strong>{featured.headline}</strong>
-                {featured.detail && <p>{featured.detail}</p>}
-              </>
-            ) : (
-              <>
-                <span className="record-speaker">Court not yet convened</span>
-                <strong>Seven voices will appear here as they speak.</strong>
-                <p>Full arguments and rulings remain available below.</p>
-              </>
-            )}
-          </div>
-
           <div className="counsel counsel-prosecution">
-            <span className="counsel-label">Prosecution</span>
+            <span className="counsel-label">prosecution</span>
             {advocatesRecord
               .filter((item) => item.side === "prosecution")
               .map((item) => (
                 <CourtAgent key={item.role} item={item} />
               ))}
           </div>
+        </div>
+
+        <div className="court-record" aria-live="polite" aria-atomic="true">
+          <span className="record-seal" aria-hidden="true">
+            $
+          </span>
+          {featured ? (
+            <div className="record-body">
+              <span className="record-speaker">
+                {featured.name} · {featured.state.replace("_", " ")}
+              </span>
+              <strong>{featured.headline}</strong>
+              {featured.detail && <p>{featured.detail}</p>}
+            </div>
+          ) : (
+            <div className="record-body">
+              <span className="record-speaker">court.idle</span>
+              <strong>Seven independent voices ready to convene.</strong>
+              <p>Live highlights stream here. Full rulings stay below.</p>
+            </div>
+          )}
         </div>
       </div>
     </section>

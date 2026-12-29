@@ -24,6 +24,9 @@ export function TribunalRun() {
   const advocatesReady = ADVOCATE_ROLES.every(
     (role) => advocates[role]?.state === "succeeded",
   );
+  const succeededAdvocates = ADVOCATE_ROLES.filter(
+    (role) => advocates[role]?.state === "succeeded",
+  ).length;
 
   async function requestAdvocates(roles: AdvocateRole[] = [...ADVOCATE_ROLES]) {
     const isFullRun = roles.length === ADVOCATE_ROLES.length;
@@ -81,76 +84,98 @@ export function TribunalRun() {
 
   return (
     <main>
-      <header className="hero">
-        <nav>
-          <span className="mark">T</span>
-          <span>The Tribunal</span>
-          <span className="case-id">TRB–JS–001</span>
-        </nav>
-        <div className="hero-copy">
-          <span className="kicker">A structured moral inquiry</span>
-          <h1>
-            Was Jon Snow justified
-            <br />
-            in killing Daenerys?
-          </h1>
-          <p>
-            Four advocates argue separately. Three judges apply different
-            philosophical frameworks. Their rulings remain independent—and the
-            final judgment remains yours.
-          </p>
-        </div>
-        <div className="verdict-key">
-          <span>Allowed rulings</span>
-          <strong>JUSTIFIED</strong>
-          <i>or</i>
-          <strong>NOT JUSTIFIED</strong>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">
+            <span className="mark" aria-hidden="true">
+              T
+            </span>
+            <span>The Tribunal</span>
+          </div>
+          <div className="topbar-meta">
+            <span className="meta-pill">4 advocates · 3 judges</span>
+            <span className="case-id">TRB-JS-001</span>
+          </div>
         </div>
       </header>
 
       <div className="content-shell">
-        <section className="case-intro">
-          <div>
-            <span className="section-number">01</span>
-            <span className="eyebrow">The agreed record</span>
-            <h2>One question. A fixed body of evidence.</h2>
+        <section className="hero-bento">
+          <div className="hero-card">
+            <span className="kicker">
+              <i className="kicker-dot" aria-hidden="true" />
+              Structured moral inquiry
+            </span>
+            <h1>Was Jon Snow justified in killing Daenerys?</h1>
+            <p>
+              Four advocates argue independently. Three philosophical judges
+              rule without seeing each other&apos;s drafts. No majority, no
+              averaging—the final verdict stays yours.
+            </p>
+            <div className="hero-actions">
+              <button
+                className="primary-button"
+                onClick={() => requestAdvocates()}
+                disabled={loadingAdvocates.length > 0}
+              >
+                {loadingAdvocates.length
+                  ? "Arguments running…"
+                  : Object.keys(advocates).length
+                    ? "New hearing ↻"
+                    : "Begin Tribunal →"}
+              </button>
+              <button
+                className="secondary-button"
+                onClick={() => requestJudges()}
+                disabled={!advocatesReady || loadingJudges.length > 0}
+              >
+                {loadingJudges.length
+                  ? "Judges ruling…"
+                  : advocatesReady
+                    ? "Convene judges →"
+                    : `Judges locked (${succeededAdvocates}/4)`}
+              </button>
+            </div>
+            <div className="verdict-key">
+              <span>allowed_verdicts:</span>
+              <strong>JUSTIFIED</strong>
+              <i>|</i>
+              <strong>NOT JUSTIFIED</strong>
+            </div>
           </div>
-          <p>
-            Every participant receives the same charge sheet. Predictions must
-            be labelled, alternatives tested, and modern criminal law left
-            outside the room.
-          </p>
+
+          <CourtroomStage
+            advocates={advocates}
+            judges={judges}
+            loadingAdvocates={loadingAdvocates}
+            loadingJudges={loadingJudges}
+          />
         </section>
+
         <ChargeSheet />
+
         {error && (
           <div className="global-error" role="alert">
             {error}
           </div>
         )}
 
-        <CourtroomStage
-          advocates={advocates}
-          judges={judges}
-          loadingAdvocates={loadingAdvocates}
-          loadingJudges={loadingJudges}
-        />
-
         <section className="stage-heading">
           <div>
-            <span className="section-number">02</span>
-            <span className="eyebrow">The advocates</span>
+            <span className="section-number">01</span>
+            <span className="eyebrow">Advocates · isolated prompts</span>
             <h2>Four voices. No shared drafts.</h2>
           </div>
           <button
-            className="primary-button"
+            className="primary-button compact-btn"
             onClick={() => requestAdvocates()}
             disabled={loadingAdvocates.length > 0}
           >
             {loadingAdvocates.length
-              ? "Arguments in progress…"
+              ? "Running…"
               : Object.keys(advocates).length
-                ? "Start a new hearing"
-                : "Begin the Tribunal"}
+                ? "Re-run advocates"
+                : "Run 4 advocates"}
           </button>
         </section>
         <div className="advocate-grid">
@@ -165,41 +190,40 @@ export function TribunalRun() {
           ))}
         </div>
 
-        <section className="stage-heading judge-heading">
-          <div>
-            <span className="section-number">03</span>
-            <span className="eyebrow">The judges</span>
-            <h2>Three frameworks. Three separate rulings.</h2>
+        <section className="judge-console">
+          <div className="stage-heading judge-heading">
+            <div>
+              <span className="section-number">02</span>
+              <span className="eyebrow">Judges · independent rulings</span>
+              <h2>Three frameworks. Never merged.</h2>
+            </div>
+            <button
+              className="primary-button light compact-btn"
+              onClick={() => requestJudges()}
+              disabled={!advocatesReady || loadingJudges.length > 0}
+            >
+              {loadingJudges.length
+                ? "Deliberating…"
+                : advocatesReady
+                  ? "Convene 3 judges"
+                  : "Awaiting 4 advocates"}
+            </button>
           </div>
-          <button
-            className="primary-button light"
-            onClick={() => requestJudges()}
-            disabled={!advocatesReady || loadingJudges.length > 0}
-          >
-            {loadingJudges.length
-              ? "Deliberation in progress…"
-              : advocatesReady
-                ? "Convene the judges"
-                : "Awaiting four arguments"}
-          </button>
+          <div className="judge-grid">
+            {JUDGE_ROLES.map((role) => (
+              <JudgePanel
+                key={role}
+                role={role}
+                entry={judges[role]}
+                loading={loadingJudges.includes(role)}
+                onRetry={(selected) => requestJudges([selected])}
+              />
+            ))}
+          </div>
         </section>
-        <div className="judge-grid">
-          {JUDGE_ROLES.map((role) => (
-            <JudgePanel
-              key={role}
-              role={role}
-              entry={judges[role]}
-              loading={loadingJudges.includes(role)}
-              onRetry={(selected) => requestJudges([selected])}
-            />
-          ))}
-        </div>
 
         <footer>
-          <p>
-            There is no majority verdict, combined score, or machine-made final
-            answer.
-          </p>
+          <span>no_majority · no_score · human_final_verdict</span>
           <strong>The judgment remains with you.</strong>
         </footer>
       </div>
