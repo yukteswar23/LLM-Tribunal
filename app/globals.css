@@ -51,7 +51,7 @@ summary:focus-visible {
   display: grid;
   place-items: center;
   padding: clamp(14px, 3vw, 36px);
-  background: #ffffff;
+  background: #0d0e14;
 }
 
 /* Organic floating liquid-metal / glass terminal window (inspired by web.png) */
@@ -122,15 +122,15 @@ summary:focus-visible {
     /* deep obsidian-indigo conic shimmer core */
     conic-gradient(
       from 215deg at 56% 50%,
-      #0f1221 0deg,
-      #1e293b 70deg,
-      #312e81 135deg,
-      #181826 210deg,
-      #4c1d95 275deg,
-      #1e293b 325deg,
-      #0f1221 360deg
+      #070811 0deg,
+      #101526 70deg,
+      #1e1b4b 135deg,
+      #0b0c16 210deg,
+      #2e1065 275deg,
+      #101526 325deg,
+      #070811 360deg
     );
-  filter: blur(18px) saturate(1.25);
+  filter: blur(18px) saturate(1.18) brightness(0.78);
   transform: scale(1.06);
   animation: liquid-drift 18s ease-in-out infinite alternate;
 }
@@ -144,12 +144,12 @@ summary:focus-visible {
   flex-direction: column;
   padding: clamp(16px, 2.4vw, 24px) clamp(18px, 3vw, 30px)
     clamp(16px, 2.4vw, 22px);
-  color: #f5f5f3;
+  color: #fde047;
   background: linear-gradient(
     180deg,
-    rgba(12, 13, 22, 0.5) 0%,
-    rgba(12, 13, 22, 0.22) 55%,
-    rgba(255, 255, 255, 0.1) 100%
+    rgba(6, 7, 14, 0.72) 0%,
+    rgba(8, 9, 18, 0.5) 55%,
+    rgba(10, 11, 20, 0.34) 100%
   );
 }
 
@@ -175,17 +175,28 @@ summary:focus-visible {
 }
 
 .terminal-dots span {
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.62);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.terminal-dots span:nth-child(1) {
+  background: #ff5f57;
+}
+
+.terminal-dots span:nth-child(2) {
+  background: #febc2e;
+}
+
+.terminal-dots span:nth-child(3) {
+  background: #28c840;
 }
 
 .window-prompt {
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: #fde047;
   letter-spacing: 0.02em;
 }
 
@@ -298,7 +309,7 @@ summary:focus-visible {
   display: block;
   font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(254, 240, 138, 0.72);
   margin-bottom: 10px;
 }
 
@@ -309,12 +320,12 @@ summary:focus-visible {
   font-weight: 600;
   line-height: 1.24;
   letter-spacing: -0.02em;
-  color: rgba(255, 255, 255, 0.62);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+  color: rgba(254, 240, 138, 0.68);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
 .chamber-intro h1 span {
-  color: #ffffff;
+  color: #fde047;
 }
 
 .chamber-intro p {
@@ -322,8 +333,8 @@ summary:focus-visible {
   max-width: 56ch;
   font-size: 0.92rem;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.84);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.24);
+  color: #fef08a;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.38);
 }
 
 /* Chamber stage: chrome medallions + live ticker */
@@ -419,7 +430,7 @@ summary:focus-visible {
   margin-top: 5px;
   font-family: var(--font-mono), monospace;
   font-size: 0.6rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: #fef08a;
 }
 
 .court-agent-running .avatar {
@@ -482,7 +493,7 @@ summary:focus-visible {
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.58);
+  color: rgba(254, 240, 138, 0.68);
 }
 
 .ticker-copy strong {
@@ -492,7 +503,7 @@ summary:focus-visible {
   white-space: nowrap;
   font-size: 0.84rem;
   font-weight: 500;
-  color: #ffffff;
+  color: #fde047;
 }
 
 /* Advocates / Judges / Charge views inside the same window */
