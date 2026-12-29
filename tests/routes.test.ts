@@ -46,6 +46,19 @@ describe("Tribunal routes", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
+  it("rejects partial advocate requests missing existing results", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const response = await runAdvocateRoute(
+      new Request("http://test/api/tribunal/advocates", {
+        method: "POST",
+        body: JSON.stringify({ roles: ["jon-snow"] }),
+      }),
+    );
+    expect(response.status).toBe(400);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("runs exactly four advocates through the server provider boundary", async () => {
     configureNvidiaProvider();
     const fetchMock = vi.fn(async () =>

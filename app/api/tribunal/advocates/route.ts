@@ -57,8 +57,14 @@ function parseRequest(body: unknown):
   ) {
     return undefined;
   }
+  const uniqueRoles = [...new Set(roles)] as AdvocateRole[];
+  const existing = value.existing as Partial<AdvocateRunResult> | undefined;
+  const selected = new Set(uniqueRoles);
+  if (ADVOCATE_ROLES.some((role) => !selected.has(role) && !existing?.[role])) {
+    return undefined;
+  }
   return {
-    roles: [...new Set(roles)] as AdvocateRole[],
-    existing: value.existing as Partial<AdvocateRunResult> | undefined,
+    roles: uniqueRoles,
+    existing,
   };
 }
