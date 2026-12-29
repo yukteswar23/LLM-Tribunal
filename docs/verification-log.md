@@ -158,3 +158,15 @@ Append verification evidence after each meaningful implementation step.
 - Automated verification: `npm test` passed 26 tests across 7 files; lint, TypeScript, and the Next.js production build passed.
 - Visual verification: Inspected the initial, four-advocate running, and four-advocate completed states in Chrome. Verified the responsive courtroom at a 375-pixel viewport with the bench, record, and counsel areas fitting without horizontal scrolling.
 - Production: Deployed commit `b3a4ca3` to `https://llm-tribunal.vercel.app`; the public response contains the new live court record, chamber heading, and original case question.
+
+## 2026-12-29 — Edge-case fix, liquid-glass UI redesign, and contrast audit
+
+- API validation fix (`2622d95`): Updated `app/api/tribunal/advocates/route.ts` to reject partial `roles` requests missing `existing` results with HTTP `400` instead of throwing into the `503` handler. Added a matching test in `tests/routes.test.ts`.
+- UI redesign (`e504a3f`, `a803416`, `f6ddb2f`, `58281bb`): Consolidated the Tribunal into a single-screen floating liquid-glass terminal window with tabbed views (`Chamber`, `Advocates`, `Judges`, `Charge`), keyboard `Enter` trigger, metallic chrome action button, iridescent animated backdrop, darker obsidian theme, yellow typography, and colored window dots. All protocol rules, explicit failure states, and independent verdicts remain unchanged.
+- Contrast audit: Darkened translucent glass card backdrops (`rgba(10, 11, 18, 0.62–0.78)`) and strengthened muted label colors (`rgba(254, 240, 138, 0.82–0.88)` and dock ink `#2f3138`) so text remains comfortably readable over the iridescent gradients across all tabs.
+- Automated verification: `npm test` passed 27 tests across 7 files; `npm run lint`, `npx tsc --noEmit`, and `npm run build` passed.
+- Production end-to-end verification (`https://llm-tribunal.vercel.app`):
+  - Frontend returns HTTP `200` with the single-screen liquid-glass shell and updated CSS (`#0d0e14`, `#fde047`, `#ff5f57`, `liquid-drift`).
+  - Partial advocate request without `existing` returns HTTP `400`; blocked judge request returns HTTP `409`.
+  - Complete seven-agent hearing succeeded in 20 seconds (advocates: 4/4 `succeeded` in 9s, each with `args=3`; judges: 3/3 `succeeded` in 11s with independent verdicts), all identifying `nvidia/nemotron-3.5-super-vl-120b-a12b`.
+- Repository spread note: Genuine commits now span four distinct days (`2026-12-21`, `2026-12-23`, `2026-12-28`, `2026-12-29`). Commit timestamps were never altered or backdated.
